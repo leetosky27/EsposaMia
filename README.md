@@ -27,15 +27,15 @@ EsposaMia/
 ├── audio/
 │   └── Manuel Turizo - Quiéreme Mientras Se Pueda (Letra).mp3
 └── fotos/
-	├── cumplelee.jpeg
-	├── dedicador.jpeg
-	├── dormilona.jpeg
-	├── ellahermosa.jpeg
-	├── juntitos1.jpeg
-	├── juntos2.jpeg
-	├── juntos3.jpeg
-	├── matrimonio.jpeg
-	└── perritos.jpeg
+ ├── cumplelee.jpeg
+ ├── dedicador.jpeg
+ ├── dormilona.jpeg
+ ├── ellahermosa.jpeg
+ ├── juntitos1.jpeg
+ ├── juntos2.jpeg
+ ├── juntos3.jpeg
+ ├── matrimonio.jpeg
+ └── perritos.jpeg
 ```
 
 ## Cómo abrirla
