@@ -857,6 +857,84 @@
             content: '✦';
         }
 
+        .passion-card.dog-memory {
+            min-height: 360px;
+            padding: 0;
+            overflow: hidden;
+            background: #443a31;
+            color: #fff9f2;
+        }
+
+        .dog-memory>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .6s;
+        }
+
+        .dog-memory:hover>img {
+            transform: scale(1.04);
+        }
+
+        .dog-memory::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            background: linear-gradient(180deg, #1f17151a 15%, #1f1715e8 100%);
+            content: '';
+        }
+
+        .dog-memory::after {
+            z-index: 1;
+            color: #ffffff19;
+        }
+
+        .dog-memory-copy {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 30px;
+        }
+
+        .dog-memory h3 {
+            color: #fff9f2;
+        }
+
+        .dog-memory p {
+            color: #f1e5dc;
+        }
+
+        .dog-memory .passion-tag {
+            position: static;
+            margin-top: 17px;
+            color: #e8c98f;
+        }
+
+        .passion-card.maturity {
+            background: #fbf7f1;
+        }
+
+        .passion-card.patience {
+            background: #e9d9ce;
+        }
+
+        .passion-card.maturity,
+        .passion-card.patience {
+            min-height: 360px;
+        }
+
+        .passion-card.patience .passion-icon {
+            border-color: #b8727888;
+            color: var(--rose-dark);
+        }
+
         .passion-icon {
             display: grid;
             width: 50px;
@@ -1715,9 +1793,6 @@
                     <p>Cada foto guarda un pedacito de felicidad. Toca cualquiera para verla más de cerca.</p>
                 </div>
                 <div class="gallery-grid reveal" id="gallery-grid" aria-label="Galería de recuerdos"></div>
-                <p class="gallery-hint">Tus fotos reemplazan las imágenes de muestra: guárdalas en la carpeta
-                    <strong>fotos</strong> con los nombres indicados.
-                </p>
             </div>
         </section>
         <section class="section passions-section" id="pasiones">
@@ -1727,12 +1802,35 @@
                     <p>Tu corazón tiene espacio para tantas cosas bonitas, y eso es parte de lo que más amo de ti.</p>
                 </div>
                 <div class="passion-grid">
-                    <article class="passion-card reveal"><span class="paw-trail" aria-hidden="true">• • •</span>
-                        <div class="passion-icon" aria-hidden="true">🐾</div>
-                        <h3>Tu amor por los perritos</h3>
-                        <p>La ternura con la que miras a los animales dice mucho de tu corazón. Tienes esa forma
-                            especial de cuidar que vuelve más amable todo lo que te rodea.</p><span
-                            class="passion-tag">Corazón de patitas</span>
+                    <article class="passion-card dog-memory reveal">
+                        <img src="fotos/perritos.jpeg" alt="Martín compartiendo un momento cariñoso con un perrito"
+                            loading="lazy">
+                        <div class="dog-memory-copy">
+                            <div class="passion-icon" aria-hidden="true">🐾</div>
+                            <div>
+                                <h3>Un perrito y enseguida pienso en ti</h3>
+                                <p>Cada vez que estoy cerca de un perrito, no puedo evitar pensar en ti y recordar
+                                    cuánto los amas. Esta foto me saca una sonrisa porque me recuerda esa ternura tuya
+                                    que tanto quiero.</p>
+                            </div>
+                            <span class="passion-tag">Tu amor por ellos siempre me lleva a ti ♥</span>
+                        </div>
+                    </article>
+                    <article class="passion-card maturity reveal">
+                        <div class="passion-icon" aria-hidden="true">✧</div>
+                        <h3>Tu madurez me inspira</h3>
+                        <p>Admiro la forma serena y consciente con la que enfrentas la vida. Sabes escuchar, reflexionar
+                            y cuidar lo que de verdad importa; esa madurez tuya es una de las muchas razones por las que
+                            te respeto y te quiero tanto.</p>
+                        <span class="passion-tag">Una mujer que admiro cada día</span>
+                    </article>
+                    <article class="passion-card patience reveal">
+                        <div class="passion-icon" aria-hidden="true">♡</div>
+                        <h3>La calma que me das</h3>
+                        <p>Gracias por tu tranquilidad y por la paciencia con la que intentas entenderme y estar
+                            conmigo, Martín. Tu manera de escucharme, acompañarme y darme paz hace que a tu lado hasta
+                            los días difíciles se sientan más llevaderos.</p>
+                        <span class="passion-tag">Gracias por caminar conmigo</span>
                     </article>
                     <article class="passion-card scarlet reveal">
                         <div class="passion-icon" aria-hidden="true">✦</div>
@@ -1836,7 +1934,7 @@
         // PERSONALIZA AQUÍ: contraseña, fecha de inicio y textos/fotos de cada recuerdo.
         const CONFIG = {
             password: 'leidy', // Cambia esta palabra por su clave secreta (no distingue mayúsculas).
-            startDate: '', // Formato: AAAA-MM-DDTHH:MM:SS. Escribe aquí la fecha real en que comenzaron.
+            startDate: '2022-02-21T00:00:00', // Se conocieron el 21 de febrero de 2022.
             memories: [
                 { file: 'cumplelee.jpeg', caption: 'Mi favorita: contigo hasta una foto espontánea se vuelve un tesoro.', date: 'Un recuerdo que elijo siempre', alt: 'La foto favorita de su pareja, juntos celebrando' },
                 { file: 'dormilona.jpeg', caption: 'Mi Dormilona: ese ratito en que el mundo se quedó quieto.', date: 'Nuestro instante más tierno', alt: 'Leidy dormida tranquilamente junto a su pareja' },
