@@ -477,6 +477,137 @@
             font-size: 1.25rem;
         }
 
+        .music-section {
+            background: #342c2a;
+            color: #fff9f2;
+        }
+
+        .music-section .section-heading h2 {
+            color: #fff9f2;
+        }
+
+        .music-section .section-heading p {
+            color: #d3c7bf;
+        }
+
+        .music-card {
+            display: grid;
+            width: min(850px, 100%);
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            gap: clamp(25px, 6vw, 65px);
+            margin: 0 auto;
+            padding: clamp(25px, 5vw, 55px);
+            border: 1px solid #b8945b70;
+            background: #fffaf4;
+            color: var(--ink);
+            box-shadow: 0 22px 65px #0003;
+        }
+
+        .music-disc-wrap {
+            display: grid;
+            place-items: center;
+        }
+
+        .music-disc {
+            position: relative;
+            display: grid;
+            width: min(220px, 55vw);
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid #ffffff35;
+            border-radius: 50%;
+            background: repeating-radial-gradient(circle, #282321 0 3px, #35302e 4px 5px, #282321 6px 8px);
+            box-shadow: 0 18px 38px #20171433;
+        }
+
+        .music-disc::before {
+            position: absolute;
+            inset: 12%;
+            border: 1px solid #ffffff12;
+            border-radius: 50%;
+            content: '';
+        }
+
+        .music-disc.is-spinning {
+            animation: disc-spin 3s linear infinite;
+        }
+
+        .music-label {
+            z-index: 1;
+            display: grid;
+            width: 35%;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 5px solid #ead9cf;
+            border-radius: 50%;
+            background: var(--rose-dark);
+            color: #fff9f2;
+            font: 1.45rem var(--serif);
+        }
+
+        .music-info .eyebrow {
+            color: var(--rose-dark);
+        }
+
+        .music-info h3 {
+            margin: 10px 0 7px;
+            font: 500 clamp(1.8rem, 4vw, 2.5rem)/1.15 var(--serif);
+        }
+
+        .music-info>p {
+            margin: 0 0 23px;
+            color: var(--muted);
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .music-play {
+            flex: 0 0 auto;
+            width: 54px;
+            min-height: 54px;
+            padding: 0;
+            font-size: 1.05rem;
+        }
+
+        .music-timeline {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .music-progress {
+            width: 100%;
+            height: 5px;
+            margin: 0;
+            accent-color: var(--rose-dark);
+            cursor: pointer;
+        }
+
+        .music-times {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: .65rem;
+        }
+
+        .music-status {
+            min-height: 21px;
+            margin: 12px 0 0 !important;
+            color: var(--rose-dark) !important;
+            font-size: .72rem;
+        }
+
+        @keyframes disc-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
         .archive-section {
             background: #eee4d9;
         }
@@ -1282,6 +1413,66 @@
             font: italic 1.2rem var(--serif);
         }
 
+        #final-surprise[hidden] {
+            display: none;
+        }
+
+        .final-surprise {
+            display: none;
+            max-width: 850px;
+            margin: 36px auto 0;
+            overflow: hidden;
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            border: 1px solid #b8945b77;
+            background: #fffaf4;
+            box-shadow: 0 20px 55px #4937291c;
+            text-align: left;
+        }
+
+        .final-surprise.is-visible {
+            display: grid;
+            animation: rise .8s both;
+        }
+
+        .final-portrait {
+            position: relative;
+            min-height: 370px;
+            margin: 0;
+            overflow: hidden;
+            background: #d8c5b5;
+        }
+
+        .final-portrait img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+        }
+
+        .final-love-copy {
+            padding: clamp(25px, 5vw, 48px);
+        }
+
+        .final-love-copy h3 {
+            margin: 12px 0 16px;
+            color: var(--rose-dark);
+            font: 500 clamp(1.8rem, 3.3vw, 2.6rem)/1.15 var(--serif);
+        }
+
+        .final-love-copy p {
+            color: #655952;
+            font: 1rem/1.8 var(--serif);
+        }
+
+        .final-love-copy .terremoto-signature {
+            margin-top: 22px;
+            color: var(--rose-dark);
+            font: italic 1.1rem var(--serif);
+        }
+
         footer {
             padding: 25px;
             background: #342c2a;
@@ -1547,6 +1738,26 @@
                 padding-bottom: 76px;
             }
 
+            .music-card {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                text-align: center;
+            }
+
+            .music-info .eyebrow {
+                display: block;
+            }
+
+            .music-info>p {
+                max-width: 330px;
+                margin-right: auto;
+                margin-left: auto;
+            }
+
+            .music-controls {
+                text-align: left;
+            }
+
             .dream-layout,
             .sleep-layout {
                 grid-template-columns: 1fr;
@@ -1624,6 +1835,14 @@
                 left: 30px;
             }
 
+            .final-surprise.is-visible {
+                grid-template-columns: 1fr;
+            }
+
+            .final-portrait {
+                min-height: 320px;
+            }
+
             .letter-content p {
                 font-size: .95rem;
             }
@@ -1679,7 +1898,8 @@
     <main id="experience" hidden>
         <header class="topbar"><a class="brand" href="#inicio" aria-label="Volver al inicio">L<span>♥</span></a>
             <nav class="nav" aria-label="Navegación principal"><a href="#expediente">Nuestro archivo</a><a
-                    href="#galeria">Recuerdos</a><a href="#carta">La carta</a><a href="#final">Siempre</a></nav>
+                    href="#galeria">Recuerdos</a><a href="#cancion">Nuestra canción</a><a href="#carta">La carta</a><a
+                    href="#final">Siempre</a></nav>
         </header>
         <section class="hero" id="inicio">
             <div class="hero-copy reveal"><span class="eyebrow">Mi persona favorita · Desde siempre</span>
@@ -1704,6 +1924,42 @@
                 <p class="intro-quote">“No necesito una fecha especial para celebrarte. <span>Me basta con que
                         existas</span> y poder compartir la vida contigo.”</p>
                 <div class="intro-byline" aria-hidden="true">✳</div>
+            </div>
+        </section>
+        <section class="section music-section" id="cancion">
+            <div class="section-inner">
+                <div class="section-heading reveal">
+                    <span class="eyebrow">Una melodía para ti</span>
+                    <h2>Esta canción<br>es nuestra por un ratito</h2>
+                    <p>Le di play pensando en ti. Cuando quieras escucharla, este pequeño espacio es tuyo.</p>
+                </div>
+                <div class="music-card reveal">
+                    <div class="music-disc-wrap" aria-hidden="true">
+                        <div class="music-disc" id="music-disc"><span class="music-label">L♥</span></div>
+                    </div>
+                    <div class="music-info">
+                        <span class="eyebrow">Una dedicatoria de Martín</span>
+                        <h3>Quiéreme Mientras Se Pueda</h3>
+                        <p>Esta, de muchas que te he dedicado, es para ti.</p>
+                        <div class="music-controls">
+                            <button class="button music-play" id="music-play" type="button"
+                                aria-label="Reproducir canción" title="Reproducir">▶</button>
+                            <div class="music-timeline">
+                                <input class="music-progress" id="music-progress" type="range" min="0" max="100"
+                                    value="0" aria-label="Avance de la canción" disabled>
+                                <div class="music-times"><span id="music-current">0:00</span><span
+                                        id="music-duration">0:00</span></div>
+                            </div>
+                        </div>
+                        <p class="music-status" id="music-status" role="status" aria-live="polite">Una canción, un
+                            recuerdo, y todo mi cariño para ti ♥</p>
+                        <audio id="dedication-audio" preload="none">
+                            <source src="audio/Manuel Turizo - Quiéreme Mientras Se Pueda (Letra).mp3"
+                                type="audio/mpeg">
+                            Tu navegador no puede reproducir este audio.
+                        </audio>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="section dream-section" id="suenos">
@@ -1908,11 +2164,26 @@
         </section>
         <section class="section final-section" id="final">
             <div class="section-inner reveal"><span class="eyebrow">Una pregunta con todo mi corazón</span>
-                <h2>¿Me sigues eligiendo, hoy y siempre?</h2>
+                <h2>¿Me seguiras eligiendo, hoy y siempre?</h2>
                 <p>Yo ya sé cuál es mi respuesta. Pero quería preguntártelo de la forma más bonita que se me ocurrió.
-                </p><button class="button" id="choose-button" type="button">Sí, te elijo <span
+                </p><button class="button" id="choose-button" type="button">Sí, te elijo a ti <span
                         aria-hidden="true">♥</span></button>
                 <p class="final-message" id="final-message" aria-live="polite"></p>
+                <div class="final-surprise" id="final-surprise" hidden aria-live="polite">
+                    <figure class="final-portrait">
+                        <img src="fotos/dedicador.jpeg"
+                            alt="Martín, el terremotico que preparó esta dedicatoria para Leidy" loading="lazy">
+                    </figure>
+                    <div class="final-love-copy">
+                        <span class="eyebrow">Con amor, de tu terremotico</span>
+                        <h3>Soy yo el terremotico de esta hermosa sorpresa.</h3>
+                        <p>Te amo y te amaré toda la vida, mi amor.</p>
+                        <p>Sé que a veces soy un terremoto en nuestra relación y espero que nunca quieras evacuar. Trato
+                            de calmarme, aprender y mejorar por nuestra relación, mi amor. Quiero seguir creciendo
+                            contigo y cuidar lo nuestro con todo el corazón.</p>
+                        <p class="terremoto-signature">Siempre tuyo,<br>Tu prometido ♥</p>
+                    </div>
+                </div>
             </div>
         </section>
         <footer>Hecho para Leidy, con mucho <span>♥</span> y un poquito de magia.</footer>
@@ -2024,7 +2295,80 @@
             }
         }
         document.getElementById('choose-button').addEventListener('click', () => {
-            document.getElementById('final-message').textContent = 'Entonces queda archivado: seguimos eligiéndonos, una y otra vez. Te amo, Leidy. ♥'; startHearts(55);
+            document.getElementById('final-message').textContent = 'Entonces queda archivado: seguimos eligiéndonos, una y otra vez. Te amo, Leidy. ♥';
+            const surprise = document.getElementById('final-surprise');
+            surprise.hidden = false;
+            surprise.classList.add('is-visible');
+            startHearts(55);
+        });
+
+        const songAudio = document.getElementById('dedication-audio');
+        const songPlayButton = document.getElementById('music-play');
+        const songProgress = document.getElementById('music-progress');
+        const songStatus = document.getElementById('music-status');
+
+        function formatSongTime(seconds) {
+            if (!Number.isFinite(seconds)) return '0:00';
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${remainingSeconds}`;
+        }
+
+        function updateSongProgress() {
+            const duration = songAudio.duration;
+            songProgress.value = Number.isFinite(duration) && duration > 0
+                ? String((songAudio.currentTime / duration) * 100)
+                : '0';
+            document.getElementById('music-current').textContent = formatSongTime(songAudio.currentTime);
+            document.getElementById('music-duration').textContent = formatSongTime(duration);
+        }
+
+        songPlayButton.addEventListener('click', async () => {
+            if (songAudio.paused) {
+                songStatus.textContent = 'Preparando nuestra canción… ♥';
+                try {
+                    await songAudio.play();
+                } catch {
+                    songStatus.textContent = 'No se pudo cargar la canción. Revisa que el MP3 siga en la carpeta audio.';
+                }
+            } else {
+                songAudio.pause();
+            }
+        });
+
+        songAudio.addEventListener('play', () => {
+            songPlayButton.textContent = 'Ⅱ';
+            songPlayButton.setAttribute('aria-label', 'Pausar canción');
+            songPlayButton.title = 'Pausar';
+            document.getElementById('music-disc').classList.add('is-spinning');
+            songStatus.textContent = 'Sonando para ti, Leidy ♥';
+        });
+
+        songAudio.addEventListener('pause', () => {
+            songPlayButton.textContent = '▶';
+            songPlayButton.setAttribute('aria-label', 'Reproducir canción');
+            songPlayButton.title = 'Reproducir';
+            document.getElementById('music-disc').classList.remove('is-spinning');
+        });
+
+        songAudio.addEventListener('loadedmetadata', () => {
+            songProgress.disabled = false;
+            updateSongProgress();
+        });
+        songAudio.addEventListener('timeupdate', updateSongProgress);
+        songAudio.addEventListener('ended', () => {
+            songStatus.textContent = 'La canción terminó; el cariño se queda ♥';
+            songAudio.currentTime = 0;
+            updateSongProgress();
+        });
+        songAudio.addEventListener('error', () => {
+            songProgress.disabled = true;
+            songStatus.textContent = 'No se pudo cargar la canción. Revisa que el MP3 siga en la carpeta audio.';
+        });
+        songProgress.addEventListener('input', () => {
+            if (Number.isFinite(songAudio.duration)) {
+                songAudio.currentTime = (Number(songProgress.value) / 100) * songAudio.duration;
+            }
         });
     </script>
 </body>
