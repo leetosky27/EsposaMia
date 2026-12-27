@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f3ed">
+    <meta name="description" content="Una sorpresa hecha con todo mi amor para Leidy.">
+    <title>Para Leidy, con todo mi amor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f8f3ed;
+            --paper-deep: #efe5da;
+            --ink: #2c2522;
+            --muted: #766b65;
+            --rose: #b87278;
+            --rose-dark: #91454e;
+            --scarlet: #c91f37;
+            --gold: #b8945b;
+            --line: rgba(65, 48, 41, .13);
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'DM Sans', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: var(--sans);
+            line-height: 1.65;
+        }
+
+        body.locked {
+            overflow: hidden;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        button {
+            color: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        .serif {
+            font-family: var(--serif);
+        }
+
+        .eyebrow {
+            color: var(--rose-dark);
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .19em;
+            text-transform: uppercase;
+        }
+
+        .section {
+            padding: 112px max(6vw, 24px);
+        }
+
+        .section-inner {
+            width: min(1120px, 100%);
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            margin: 12px 0;
+            font: 500 clamp(2.35rem, 5vw, 4rem)/1.1 var(--serif);
+            letter-spacing: -.035em;
+        }
+
+        .section-heading p {
+            max-width: 530px;
+            margin: 16px auto 0;
+            color: var(--muted);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            min-height: 52px;
+            padding: 0 25px;
+            border: 1px solid var(--rose-dark);
+            border-radius: 99px;
+            background: var(--rose-dark);
+            color: white;
+            cursor: pointer;
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .02em;
+            transition: transform .25s, background .25s, box-shadow .25s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background: #773740;
+            box-shadow: 0 12px 25px #91454e2b;
+        }
+
+        .button-outline {
+            background: transparent;
+            color: var(--rose-dark);
+        }
+
+        .button-outline:hover {
+            color: white;
+        }
+
+        /* Acceso: cambia la clave en CONFIG.password, al final de este archivo. */
+        .gate {
+            position: fixed;
+            z-index: 20;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: 24px;
+            background: radial-gradient(ellipse at 50% 20%, #fffaf5 0, #f7ede6 45%, #ead8d0 100%);
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        .gate::before,
+        .gate::after {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border: 1px solid #b8945b35;
+            border-radius: 50%;
+            content: '';
+        }
+
+        .gate::after {
+            width: 430px;
+            height: 430px;
+        }
+
+        .gate-card {
+            position: relative;
+            z-index: 1;
+            width: min(430px, 100%);
+            padding: 54px 42px 42px;
+            border: 1px solid #ffffffbd;
+            border-radius: 4px;
+            background: #fffaf4e8;
+            box-shadow: 0 24px 90px #5c3f3020;
+            text-align: center;
+        }
+
+        .gate-heart {
+            display: grid;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 25px;
+            place-items: center;
+            border: 1px solid #b8945b66;
+            border-radius: 50%;
+            color: var(--scarlet);
+            font-size: 1.3rem;
+        }
+
+        .gate-card h1 {
+            margin: 13px 0 12px;
+            font: 500 clamp(2.15rem, 8vw, 3.2rem)/1.08 var(--serif);
+        }
+
+        .gate-card p {
+            margin: 0 auto 25px;
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        .gate-form {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .gate-input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 1px solid #d9c9bd;
+            border-radius: 2px;
+            background: #fffdfb;
+            text-align: center;
+            letter-spacing: .12em;
+        }
+
+        .gate-input:focus {
+            border-color: var(--rose);
+            outline: 2px solid #b8727829;
+        }
+
+        .gate-error {
+            min-height: 22px;
+            margin: 4px 0 0 !important;
+            color: var(--scarlet) !important;
+            font-size: .8rem !important;
+        }
+
+        .gate-note {
+            position: absolute;
+            right: 18px;
+            bottom: 14px;
+            left: 18px;
+            color: #857970;
+            font-size: .68rem;
+        }
+
+        .gate.is-open {
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        #experience[hidden] {
+            display: none;
+        }
+
+        .topbar {
+            position: absolute;
+            z-index: 5;
+            top: 0;
+            right: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px 6vw;
+        }
+
+        .brand {
+            font: 600 1.16rem var(--serif);
+        }
+
+        .brand span {
+            color: var(--scarlet);
+        }
+
+        .nav {
+            display: flex;
+            gap: clamp(13px, 2.5vw, 34px);
+            color: #645a55;
+            font-size: .73rem;
+            font-weight: 600;
+        }
+
+        .nav a {
+            transition: color .2s;
+        }
+
+        .nav a:hover {
+            color: var(--scarlet);
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: 760px;
+            min-height: min(920px, 100svh);
+            grid-template-columns: 1fr .9fr;
+            align-items: center;
+            gap: 6vw;
+            overflow: hidden;
+            padding: 135px 10vw 80px;
+            background: radial-gradient(ellipse at 76% 42%, #ead6cc 0, transparent 42%), linear-gradient(115deg, #fbf7f1, #f2e7de);
+        }
+
+        .hero::before {
+            position: absolute;
+            top: 19%;
+            left: -140px;
+            width: 290px;
+            height: 290px;
+            border: 1px solid #b8945b3b;
+            border-radius: 50%;
+            content: '';
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 560px;
+        }
+
+        .hero-copy .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-copy .eyebrow::before {
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+            content: '';
+        }
+
+        .hero h1 {
+            margin: 24px 0 22px;
+            font: 500 clamp(3.7rem, 7.6vw, 7rem)/.99 var(--serif);
+            letter-spacing: -.055em;
+        }
+
+        .hero h1 em {
+            color: var(--rose-dark);
+            font-weight: 500;
+        }
+
+        .hero-copy>p {
+            max-width: 420px;
+            margin: 0 0 30px;
+            color: var(--muted);
+            font-size: 1.02rem;
+        }
+
+        .hero-signature {
+            display: block;
+            margin-top: 26px;
+            color: #83756d;
+            font: italic 1rem var(--serif);
+        }
+
+        .hero-photo-wrap {
+            position: relative;
+            width: min(390px, 100%);
+            justify-self: center;
+            padding: 13px;
+            background: #fffaf5;
+            box-shadow: 0 25px 70px #593c2c25;
+            transform: rotate(2deg);
+        }
+
+        .hero-photo-wrap::before {
+            position: absolute;
+            z-index: 1;
+            top: -17px;
+            left: 50%;
+            width: 82px;
+            height: 27px;
+            background: #cda76d88;
+            content: '';
+            transform: translateX(-50%) rotate(-3deg);
+        }
+
+        .hero-photo {
+            position: relative;
+            display: grid;
+            width: 100%;
+            min-height: 460px;
+            place-items: center;
+            overflow: hidden;
+            background: linear-gradient(155deg, #ddc8bb, #ae8176 55%, #754c4d);
+            color: #fff7ed;
+            text-align: center;
+        }
+
+        .hero-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            display: grid;
+            place-items: center;
+            gap: 8px;
+            padding: 25px;
+        }
+
+        .photo-placeholder span:first-child {
+            font-size: 2rem;
+        }
+
+        .photo-placeholder small {
+            max-width: 190px;
+            font-size: .75rem;
+        }
+
+        .hero-photo figcaption {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            left: 15px;
+            padding: 12px;
+            background: #221a19a8;
+            color: #fff;
+            font: italic .95rem var(--serif);
+        }
+
+        .hero-side-note {
+            position: absolute;
+            right: -31px;
+            bottom: 65px;
+            color: var(--rose-dark);
+            font: italic .85rem var(--serif);
+            transform: rotate(90deg);
+            transform-origin: right;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #887970;
+            font-size: .68rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            transform: translateX(-50%);
+        }
+
+        .scroll-cue::after {
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+            content: '';
+        }
+
+        .intro {
+            padding-top: 102px;
+            padding-bottom: 100px;
+            text-align: center;
+        }
+
+        .intro-quote {
+            max-width: 830px;
+            margin: 0 auto;
+            font: 500 clamp(1.8rem, 4vw, 3.35rem)/1.3 var(--serif);
+        }
+
+        .intro-quote span {
+            color: var(--rose-dark);
+            font-style: italic;
+        }
+
+        .intro-byline {
+            margin-top: 25px;
+            color: var(--gold);
+            font-size: 1.25rem;
+        }
+
+        .archive-section {
+            background: #eee4d9;
+        }
+
+        .archive {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: clamp(24px, 6vw, 64px);
+            border: 1px solid #b8945b78;
+            background: #fbf8f1;
+            box-shadow: 12px 15px 0 #b8945b15, 0 22px 60px #49372912;
+        }
+
+        .archive::before {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            bottom: 12px;
+            left: 12px;
+            border: 1px solid #b8945b33;
+            content: '';
+            pointer-events: none;
+        }
+
+        .archive-top {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 23px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .archive-mark {
+            color: var(--scarlet);
+            font: 700 1.2rem var(--serif);
+            letter-spacing: .07em;
+        }
+
+        .archive-mark small {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font: 600 .57rem var(--sans);
+            letter-spacing: .16em;
+        }
+
+        .stamp {
+            padding: 7px 10px;
+            border: 1px solid #b87278a0;
+            color: var(--rose-dark);
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            transform: rotate(5deg);
+        }
+
+        .archive-title {
+            position: relative;
+            max-width: 650px;
+            margin: 31px 0 10px;
+            font: 500 clamp(1.85rem, 4vw, 3.1rem)/1.12 var(--serif);
+        }
+
+        .archive-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 26px;
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: .76rem;
+        }
+
+        .archive-meta strong {
+            color: var(--ink);
+        }
+
+        .file-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .file-card {
+            min-height: 196px;
+            padding: 19px;
+            border: 1px solid #d8cfc4;
+            background: #fffefa;
+            text-align: left;
+            cursor: pointer;
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+
+        .file-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 24px #33201613;
+            transform: translateY(-4px);
+        }
+
+        .file-card .file-id {
+            color: var(--gold);
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+        }
+
+        .file-card h3 {
+            margin: 12px 0 7px;
+            font: 500 1.25rem var(--serif);
+        }
+
+        .file-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .79rem;
+        }
+
+        .file-card .file-open {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--rose-dark);
+            font-size: .7rem;
+            font-weight: 700;
+        }
+
+        .archive-foot {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 26px;
+            padding-top: 15px;
+            border-top: 1px solid var(--line);
+            color: #85766d;
+            font: italic .8rem var(--serif);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 85px;
+            gap: 14px;
+        }
+
+        .gallery-item {
+            position: relative;
+            grid-column: span 4;
+            grid-row: span 3;
+            overflow: hidden;
+            border: 6px solid white;
+            background: linear-gradient(145deg, #dbc8bd, #a77b76);
+            box-shadow: 0 9px 25px #38251d16;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1),
+        .gallery-item:nth-child(4) {
+            grid-row: span 4;
+        }
+
+        .gallery-item:nth-child(2),
+        .gallery-item:nth-child(3),
+        .gallery-item:nth-child(5),
+        .gallery-item:nth-child(6) {
+            grid-row: span 3;
+        }
+
+        .gallery-item img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .55s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-fallback {
+            display: grid;
+            width: 100%;
+            height: 100%;
+            place-items: center;
+            background: linear-gradient(145deg, #e5d2c6, #b68780 65%, #78575a);
+            color: #fffaf3;
+            text-align: center;
+        }
+
+        .gallery-fallback div {
+            padding: 15px;
+        }
+
+        .gallery-fallback span {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.7rem;
+        }
+
+        .gallery-fallback small {
+            font: 500 .75rem var(--sans);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 34px 15px 13px;
+            background: linear-gradient(transparent, #1e1715bb);
+            color: white;
+            font: italic 1rem var(--serif);
+        }
+
+        .gallery-hint {
+            margin: 20px 0 0;
+            color: var(--muted);
+            font-size: .78rem;
+            text-align: center;
+        }
+
+        .dream-section {
+            overflow: hidden;
+            background: linear-gradient(135deg, #efe4d9, #fbf7f1);
+        }
+
+        .dream-layout,
+        .sleep-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: clamp(35px, 7vw, 90px);
+        }
+
+        .dream-photo,
+        .sleep-photo {
+            position: relative;
+            min-height: 530px;
+            margin: 0;
+            overflow: hidden;
+            border: 10px solid #fffaf4;
+            box-shadow: 0 25px 65px #49372924;
+        }
+
+        .dream-photo img,
+        .sleep-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dream-photo img {
+            object-position: center 38%;
+        }
+
+        .dream-photo figcaption,
+        .sleep-photo figcaption {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            padding: 45px 20px 18px;
+            background: linear-gradient(transparent, #1f1713c9);
+            color: #fffaf4;
+            font: italic 1rem var(--serif);
+        }
+
+        .dream-copy h2,
+        .sleep-copy h2 {
+            margin: 13px 0 20px;
+            font: 500 clamp(2.5rem, 5vw, 4.2rem)/1.06 var(--serif);
+            letter-spacing: -.035em;
+        }
+
+        .dream-copy p,
+        .sleep-copy p {
+            color: var(--muted);
+            font-size: .96rem;
+        }
+
+        .dream-signature {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--rose-dark);
+            font: italic 1.15rem var(--serif);
+        }
+
+        .sleep-section {
+            overflow: hidden;
+            background: #342c2a;
+            color: #fff9f2;
+        }
+
+        .sleep-layout {
+            grid-template-columns: .85fr 1.15fr;
+        }
+
+        .sleep-photo {
+            min-height: 590px;
+            border-color: #ffffff16;
+            box-shadow: 0 25px 75px #0005;
+        }
+
+        .sleep-copy .eyebrow {
+            color: #d4b680;
+        }
+
+        .sleep-copy h2 {
+            color: #fff9f2;
+        }
+
+        .sleep-copy p {
+            color: #d3c7bf;
+            line-height: 1.9;
+        }
+
+        .sleep-quote {
+            display: block;
+            margin: 22px 0;
+            color: #e5c4b5;
+            font: italic 1.4rem/1.55 var(--serif);
+        }
+
+        .sleep-note {
+            display: inline-block;
+            margin-top: 12px;
+            padding-top: 15px;
+            border-top: 1px solid #ffffff40;
+            color: #d4b680;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .passions-section {
+            background: #f1e6df;
+        }
+
+        .passion-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .passion-card {
+            position: relative;
+            min-height: 300px;
+            padding: 38px;
+            overflow: hidden;
+            border: 1px solid #ffffffb0;
+            background: #fffaf4;
+        }
+
+        .passion-card::after {
+            position: absolute;
+            right: -38px;
+            bottom: -67px;
+            color: #b8727810;
+            font-size: 13rem;
+            content: '♡';
+            line-height: 1;
+        }
+
+        .passion-card.scarlet {
+            background: #a91931;
+            color: #fff8f1;
+        }
+
+        .passion-card.scarlet::after {
+            color: #ffffff0c;
+            content: '✦';
+        }
+
+        .passion-icon {
+            display: grid;
+            width: 50px;
+            height: 50px;
+            place-items: center;
+            border: 1px solid #b8945b88;
+            border-radius: 50%;
+            color: var(--rose-dark);
+            font-size: 1.25rem;
+        }
+
+        .scarlet .passion-icon {
+            border-color: #ffffff76;
+            color: #ffe1cc;
+        }
+
+        .passion-card h3 {
+            position: relative;
+            z-index: 1;
+            margin: 22px 0 10px;
+            font: 500 1.8rem var(--serif);
+        }
+
+        .passion-card p {
+            position: relative;
+            z-index: 1;
+            max-width: 390px;
+            margin: 0;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .passion-card.scarlet p {
+            color: #f3d9d6;
+        }
+
+        .passion-tag {
+            position: absolute;
+            z-index: 1;
+            bottom: 25px;
+            left: 38px;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .paw-trail {
+            position: absolute;
+            top: 28px;
+            right: 27px;
+            color: #b872784a;
+            font-size: 1.25rem;
+            letter-spacing: .4em;
+            transform: rotate(22deg);
+        }
+
+        .letter-section {
+            position: relative;
+            overflow: hidden;
+            background: #342c2a;
+            color: #fff9f2;
+        }
+
+        .letter-section .section-heading h2 {
+            color: #fff9f2;
+        }
+
+        .letter-section .section-heading p {
+            color: #c9bdb5;
+        }
+
+        .letter-wrap {
+            display: grid;
+            place-items: center;
+        }
+
+        .envelope-button {
+            position: relative;
+            width: min(390px, 90vw);
+            height: 235px;
+            margin: 5px auto;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .envelope-body {
+            position: absolute;
+            inset: 35px 0 0;
+            background: #d4bba5;
+            box-shadow: 0 19px 42px #0005;
+        }
+
+        .envelope-body::before,
+        .envelope-body::after {
+            position: absolute;
+            inset: 0;
+            content: '';
+        }
+
+        .envelope-body::before {
+            background: #c4a68d;
+            clip-path: polygon(0 0, 50% 55%, 100% 0);
+        }
+
+        .envelope-body::after {
+            background: #dfcbb9;
+            clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            z-index: 2;
+            top: 35px;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: #e4d3c3;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform .75s;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            z-index: 3;
+            top: 112px;
+            left: 50%;
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--scarlet);
+            color: white;
+            font-size: 1.2rem;
+            transform: translateX(-50%);
+            transition: opacity .3s;
+        }
+
+        .envelope-letter {
+            position: absolute;
+            z-index: 1;
+            top: 24px;
+            left: 8%;
+            display: grid;
+            width: 84%;
+            height: 170px;
+            place-items: center;
+            background: #fffaf0;
+            color: var(--rose-dark);
+            font: italic 1.2rem var(--serif);
+            transition: transform .75s .15s;
+        }
+
+        .envelope-button:hover .envelope-letter {
+            transform: translateY(-12px);
+        }
+
+        .envelope-button.is-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-button.is-open .envelope-letter {
+            z-index: 4;
+            transform: translateY(-120px);
+        }
+
+        .envelope-button.is-open .envelope-seal {
+            opacity: 0;
+        }
+
+        .open-hint {
+            margin: 0;
+            color: #d7c8be;
+            font-size: .79rem;
+            text-align: center;
+        }
+
+        .letter-content {
+            display: none;
+            width: min(720px, 100%);
+            margin: 28px auto 0;
+            padding: clamp(26px, 6vw, 55px);
+            border: 1px solid #b8945b68;
+            background: #fbf6ed;
+            color: var(--ink);
+            box-shadow: 0 20px 60px #0003;
+        }
+
+        .letter-content.is-visible {
+            display: block;
+            animation: rise .8s both;
+        }
+
+        .letter-content h3 {
+            margin: 0 0 22px;
+            color: var(--rose-dark);
+            font: 500 2rem var(--serif);
+        }
+
+        .letter-content p {
+            color: #554943;
+            font: 1rem/1.9 var(--serif);
+        }
+
+        .letter-content .letter-sign {
+            margin-top: 28px;
+            color: var(--rose-dark);
+            font: italic 1.4rem var(--serif);
+        }
+
+        .time-card {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 35px;
+            padding: 40px;
+            border: 1px solid #b8945b65;
+            background: #fffaf4;
+        }
+
+        .time-card h3 {
+            margin: 9px 0;
+            font: 500 2rem var(--serif);
+        }
+
+        .time-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .86rem;
+        }
+
+        .counter {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .time-unit {
+            padding: 18px 8px;
+            background: #f2e8df;
+            text-align: center;
+        }
+
+        .time-unit strong {
+            display: block;
+            color: var(--rose-dark);
+            font: 500 clamp(1.5rem, 4vw, 2.5rem) var(--serif);
+        }
+
+        .time-unit span {
+            color: var(--muted);
+            font-size: .62rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .vouchers {
+            margin-top: 75px;
+        }
+
+        .vouchers h3 {
+            margin: 0 0 22px;
+            font: 500 2rem var(--serif);
+            text-align: center;
+        }
+
+        .voucher-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .voucher {
+            min-height: 150px;
+            padding: 20px;
+            border: 1px dashed #b8945b;
+            background: #fffaf4;
+            text-align: center;
+            transition: background .2s, transform .2s;
+        }
+
+        .voucher:hover {
+            transform: translateY(-3px);
+        }
+
+        .voucher.is-used {
+            background: #f4e4df;
+        }
+
+        .voucher .voucher-icon {
+            color: var(--scarlet);
+            font-size: 1.25rem;
+        }
+
+        .voucher h4 {
+            margin: 7px 0 4px;
+            font: 500 1.13rem var(--serif);
+        }
+
+        .voucher p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .73rem;
+        }
+
+        .voucher button {
+            margin-top: 9px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--rose-dark);
+            cursor: pointer;
+            font-size: .69rem;
+            font-weight: 700;
+        }
+
+        .final-section {
+            position: relative;
+            overflow: hidden;
+            padding-top: 90px;
+            padding-bottom: 100px;
+            background: linear-gradient(140deg, #e9d5ca, #f7eee6);
+            text-align: center;
+        }
+
+        .final-section h2 {
+            max-width: 720px;
+            margin: 15px auto;
+            font: 500 clamp(2.6rem, 6vw, 5rem)/1.08 var(--serif);
+        }
+
+        .final-section p {
+            margin: 0 auto 27px;
+            color: var(--muted);
+        }
+
+        .final-message {
+            min-height: 30px;
+            margin-top: 20px !important;
+            color: var(--rose-dark) !important;
+            font: italic 1.2rem var(--serif);
+        }
+
+        footer {
+            padding: 25px;
+            background: #342c2a;
+            color: #d7c8be;
+            font-size: .72rem;
+            text-align: center;
+        }
+
+        footer span {
+            color: #ed7081;
+        }
+
+        .modal {
+            position: fixed;
+            z-index: 15;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: #201917bf;
+            backdrop-filter: blur(7px);
+        }
+
+        .modal.is-visible {
+            display: flex;
+            animation: fade .2s;
+        }
+
+        .modal-card {
+            position: relative;
+            width: min(480px, 100%);
+            padding: 40px;
+            border: 1px solid #b8945b77;
+            background: #fffaf4;
+            box-shadow: 0 25px 80px #0004;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 11px;
+            right: 15px;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .modal-card h3 {
+            margin: 10px 0;
+            font: 500 2rem var(--serif);
+        }
+
+        .modal-card p {
+            color: var(--muted);
+        }
+
+        .lightbox-card {
+            position: relative;
+            max-width: min(900px, 100%);
+            padding: 10px;
+            background: #fffaf4;
+        }
+
+        .lightbox-card img {
+            display: block;
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            padding: 13px 8px 4px;
+            color: var(--ink);
+            font: italic 1rem var(--serif);
+        }
+
+        .lightbox-placeholder {
+            display: grid;
+            width: min(70vw, 650px);
+            min-height: 55vh;
+            place-items: center;
+            background: linear-gradient(145deg, #e5d2c6, #b68780 65%, #78575a);
+            color: white;
+            text-align: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hearts-layer {
+            position: fixed;
+            z-index: 25;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -30px;
+            color: var(--scarlet);
+            animation: float-up var(--duration, 3s) ease-out forwards;
+        }
+
+        @keyframes float-up {
+            to {
+                opacity: 0;
+                transform: translate(var(--drift), -110vh) rotate(30deg) scale(1.4);
+            }
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .topbar {
+                padding: 19px 5vw;
+            }
+
+            .nav {
+                gap: 13px;
+                font-size: .66rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr .8fr;
+                gap: 4vw;
+                padding-right: 7vw;
+                padding-left: 7vw;
+            }
+
+            .hero-photo {
+                min-height: 380px;
+            }
+
+            .file-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dream-layout,
+            .sleep-layout {
+                gap: 28px;
+            }
+
+            .dream-photo,
+            .sleep-photo {
+                min-height: 450px;
+            }
+
+            .gallery-grid {
+                grid-auto-rows: 75px;
+            }
+
+            .time-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            html {
+                scroll-padding-top: 68px;
+            }
+
+            .section {
+                padding: 78px 22px;
+            }
+
+            .topbar {
+                position: absolute;
+                align-items: flex-start;
+                padding: 16px 20px;
+            }
+
+            .brand {
+                font-size: 1rem;
+            }
+
+            .nav {
+                max-width: 66%;
+                justify-content: flex-end;
+                flex-wrap: wrap;
+                gap: 5px 13px;
+                padding-top: 3px;
+                font-size: .63rem;
+            }
+
+            .hero {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                gap: 43px;
+                padding: 130px 26px 80px;
+            }
+
+            .hero h1 {
+                font-size: clamp(3.65rem, 16vw, 5.5rem);
+            }
+
+            .hero-copy>p {
+                font-size: .94rem;
+            }
+
+            .hero-photo-wrap {
+                width: min(330px, 84%);
+                justify-self: center;
+            }
+
+            .hero-photo {
+                min-height: 390px;
+            }
+
+            .hero-side-note {
+                right: -29px;
+                bottom: 55px;
+            }
+
+            .scroll-cue {
+                bottom: 20px;
+            }
+
+            .intro {
+                padding-top: 76px;
+                padding-bottom: 76px;
+            }
+
+            .dream-layout,
+            .sleep-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .dream-photo,
+            .sleep-photo {
+                min-height: min(125vw, 560px);
+            }
+
+            .sleep-photo {
+                order: 0;
+            }
+
+            .sleep-copy {
+                order: 1;
+            }
+
+            .archive {
+                padding: 24px 20px;
+            }
+
+            .archive::before {
+                inset: 7px;
+            }
+
+            .archive-top {
+                align-items: center;
+            }
+
+            .archive-title {
+                font-size: 2rem;
+            }
+
+            .file-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .file-card {
+                min-height: unset;
+            }
+
+            .archive-foot {
+                flex-direction: column;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 155px;
+                gap: 10px;
+            }
+
+            .gallery-item,
+            .gallery-item:nth-child(n) {
+                grid-column: auto;
+                grid-row: span 2;
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-row: span 3;
+            }
+
+            .passion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .passion-card {
+                min-height: 275px;
+                padding: 30px;
+            }
+
+            .passion-tag {
+                left: 30px;
+            }
+
+            .letter-content p {
+                font-size: .95rem;
+            }
+
+            .time-card {
+                gap: 23px;
+                padding: 25px 19px;
+            }
+
+            .counter {
+                gap: 5px;
+            }
+
+            .time-unit {
+                padding: 14px 4px;
+            }
+
+            .time-unit span {
+                font-size: .53rem;
+            }
+
+            .voucher-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .voucher {
+                min-height: 130px;
+            }
+
+            .modal-card {
+                padding: 34px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body class="locked">
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <div class="gate-card">
+            <div class="gate-heart" aria-hidden="true">♥</div><span class="eyebrow">Una sorpresa solo para ti</span>
+            <h1 id="gate-title">Hola, Leidy</h1>
+            <p>Hay un pequeño mundo que preparé pensando en ti. Para entrar, escribe nuestra palabra secreta.</p>
+            <form class="gate-form" id="gate-form"><label class="eyebrow" for="secret-input">Nuestra clave</label><input
+                    class="gate-input" id="secret-input" type="password" autocomplete="off" placeholder="••••••••"
+                    required aria-describedby="gate-error"><button class="button" type="submit">Abrir mi sorpresa <span
+                        aria-hidden="true">♡</span></button>
+                <p class="gate-error" id="gate-error" aria-live="polite"></p>
+            </form>
+        </div>
+        <div class="gate-note">Hecho con amor, exclusivamente para Leidy</div>
+    </div>
+
+    <main id="experience" hidden>
+        <header class="topbar"><a class="brand" href="#inicio" aria-label="Volver al inicio">L<span>♥</span></a>
+            <nav class="nav" aria-label="Navegación principal"><a href="#expediente">Nuestro archivo</a><a
+                    href="#galeria">Recuerdos</a><a href="#carta">La carta</a><a href="#final">Siempre</a></nav>
+        </header>
+        <section class="hero" id="inicio">
+            <div class="hero-copy reveal"><span class="eyebrow">Mi persona favorita · Desde siempre</span>
+                <h1>Para <em>Leidy,</em><br>con todo mi amor.</h1>
+                <p>Hice este rinconcito para recordarte algo que quizá ya sabes, pero nunca me cansaré de decir: qué
+                    suerte la mía de coincidir contigo.</p><a class="button" href="#expediente">Empieza tu sorpresa
+                    <span aria-hidden="true">↓</span></a><span class="hero-signature">Con amor, hoy y todos los
+                    días.</span>
+            </div>
+            <figure class="hero-photo-wrap reveal">
+                <div class="hero-photo" id="hero-photo">
+                    <div class="photo-placeholder"><span aria-hidden="true">♡</span><small>Una foto favorita de
+                            ustedes</small></div><img src="fotos/juntos2.jpeg"
+                        alt="La foto favorita de Leidy junto a su persona favorita" onerror="this.remove()">
+                    <figcaption>Tu foto favorita; y ahora también un pedacito de mi corazón. ♥</figcaption>
+                </div><span class="hero-side-note">la protagonista de esta historia</span>
+            </figure>
+            <a class="scroll-cue" href="#dedicatoria">Desliza despacito</a>
+        </section>
+        <section class="section intro" id="dedicatoria">
+            <div class="section-inner reveal"><span class="eyebrow">Una verdad sencilla</span>
+                <p class="intro-quote">“No necesito una fecha especial para celebrarte. <span>Me basta con que
+                        existas</span> y poder compartir la vida contigo.”</p>
+                <div class="intro-byline" aria-hidden="true">✳</div>
+            </div>
+        </section>
+        <section class="section dream-section" id="suenos">
+            <div class="section-inner dream-layout">
+                <figure class="dream-photo reveal">
+                    <img src="fotos/matrimonio.jpeg" alt="Leidy y su pareja en una celebración de matrimonio"
+                        loading="lazy">
+                    <figcaption>Una imagen que se parece a uno de los sueños más bonitos de mi corazón.</figcaption>
+                </figure>
+                <div class="dream-copy reveal">
+                    <span class="eyebrow">Un sueño que guardo para nosotros</span>
+                    <h2>Lo que más deseo en este mundo</h2>
+                    <p>Es que algún día podamos vivir nuestra propia historia así: mirarte y saber que, entre tantas
+                        vueltas de la vida, nos seguimos eligiendo.</p>
+                    <p>Me ilusiona imaginar un día en que pueda caminar hacia ti, celebrar nuestro amor y empezar a
+                        construir a tu lado ese hogar lleno de complicidad, paciencia y risas que tantas veces sueño.
+                    </p>
+                    <p>No es una prisa ni una obligación; es mi deseo más profundo, dicho con todo el amor y el respeto
+                        que te tengo. Si la vida y tu corazón también lo quieren, ojalá algún día seas mi esposa.</p>
+                    <span class="dream-signature">Ese es mi sueño más grande, Leidy. ♥</span>
+                </div>
+            </div>
+        </section>
+        <section class="section sleep-section" id="dormilona">
+            <div class="section-inner sleep-layout">
+                <figure class="sleep-photo reveal">
+                    <img src="fotos/dormilona.jpeg"
+                        alt="Leidy dormida tranquilamente junto a su pareja, en un abrazo tierno" loading="lazy">
+                    <figcaption>Mi Dormilona. Un instante nuestro, guardado cerquita del corazón.</figcaption>
+                </figure>
+                <div class="sleep-copy reveal">
+                    <span class="eyebrow">El recuerdo que abrazo por dentro</span>
+                    <h2>Mi Dormilona</h2>
+                    <span class="sleep-quote">“Tú descansando en mis brazos; yo sintiendo que no necesitaba estar en
+                        ningún otro lugar.”</span>
+                    <p>Este momento es de los más íntimos y bonitos que hemos compartido. Verte quedarte dormida junto a
+                        mí, sentir tu confianza y tenerte así de cerquita hizo que todo alrededor se quedara en
+                        silencio.</p>
+                    <p>No pasó nada extraordinario, y quizá por eso lo guardo con tanto cariño: estabas tranquila, yo
+                        podía cuidarte un ratito, y ese pequeño mundo era solo nuestro. Es una imagen sencilla que me
+                        recuerda lo afortunado que soy de ser tu lugar seguro, aunque sea por un instante.</p>
+                    <span class="sleep-note">Mi recuerdo más tierno · Dormilona ♥</span>
+                </div>
+            </div>
+        </section>
+        <section class="section archive-section" id="expediente">
+            <div class="section-inner">
+                <div class="section-heading reveal"><span class="eyebrow">Archivo central · SENA del corazón</span>
+                    <h2>El expediente de<br>mi persona favorita</h2>
+                    <p>Clasificación: razones infinitas para quererte. Abre cada ficha; todo está debidamente archivado
+                        con mucho amor.</p>
+                </div>
+                <article class="archive reveal">
+                    <div class="archive-top">
+                        <div class="archive-mark">A♥<small>ARCHIVO DEL CORAZÓN</small></div><span class="stamp">ACCESO:
+                            TÚ</span>
+                    </div>
+                    <h3 class="archive-title">Expediente N.° 001:<br>Razones por las que amo a Leidy</h3>
+                    <div class="archive-meta"><span><strong>Radicado:</strong>
+                            AMOR-ETERNO</span><span><strong>Estado:</strong> vigente para
+                            siempre</span><span><strong>Responsable:</strong> tu admirador número uno</span></div>
+                    <div class="file-grid"><button class="file-card" data-file="0"><span class="file-id">FOLIO 01 ·
+                                PERSONALIDAD</span>
+                            <h3>Tu forma de ser</h3>
+                            <p>Eso que hace que cualquier lugar se sienta mejor cuando llegas.</p><span
+                                class="file-open">Abrir folio ↗</span>
+                        </button><button class="file-card" data-file="1"><span class="file-id">FOLIO 02 ·
+                                ADMIRACIÓN</span>
+                            <h3>Tu esfuerzo</h3>
+                            <p>Todo lo que admiro de ti y de la mujer que construyes cada día.</p><span
+                                class="file-open">Abrir folio ↗</span>
+                        </button><button class="file-card" data-file="2"><span class="file-id">FOLIO 03 ·
+                                NOSOTROS</span>
+                            <h3>Lo que compartimos</h3>
+                            <p>Una colección breve de cosas que mi corazón no olvida.</p><span class="file-open">Abrir
+                                folio ↗</span>
+                        </button></div>
+                    <div class="archive-foot"><span>Documento de valor sentimental incalculable</span><span>Sin fecha de
+                            vencimiento ♥</span></div>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="galeria">
+            <div class="section-inner">
+                <div class="section-heading reveal"><span class="eyebrow">Pequeños instantes, un gran nosotros</span>
+                    <h2>Nuestra historia,<br>en imágenes</h2>
+                    <p>Cada foto guarda un pedacito de felicidad. Toca cualquiera para verla más de cerca.</p>
+                </div>
+                <div class="gallery-grid reveal" id="gallery-grid" aria-label="Galería de recuerdos"></div>
+                <p class="gallery-hint">Tus fotos reemplazan las imágenes de muestra: guárdalas en la carpeta
+                    <strong>fotos</strong> con los nombres indicados.
+                </p>
+            </div>
+        </section>
+        <section class="section passions-section" id="pasiones">
+            <div class="section-inner">
+                <div class="section-heading reveal"><span class="eyebrow">Lo que te hace tan tú</span>
+                    <h2>Las cosas que hacen<br>única a Leidy</h2>
+                    <p>Tu corazón tiene espacio para tantas cosas bonitas, y eso es parte de lo que más amo de ti.</p>
+                </div>
+                <div class="passion-grid">
+                    <article class="passion-card reveal"><span class="paw-trail" aria-hidden="true">• • •</span>
+                        <div class="passion-icon" aria-hidden="true">🐾</div>
+                        <h3>Tu amor por los perritos</h3>
+                        <p>La ternura con la que miras a los animales dice mucho de tu corazón. Tienes esa forma
+                            especial de cuidar que vuelve más amable todo lo que te rodea.</p><span
+                            class="passion-tag">Corazón de patitas</span>
+                    </article>
+                    <article class="passion-card scarlet reveal">
+                        <div class="passion-icon" aria-hidden="true">✦</div>
+                        <h3>Pasión escarlata</h3>
+                        <p>Como el América, mi corazón siempre juega a tu lado. Y por más rojo que sea el escarlata, no
+                            le gana al color que se me pone la vida cuando estás tú.</p><span class="passion-tag">Con
+                            todo el orgullo · América de Cali</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section letter-section" id="carta">
+            <div class="section-inner">
+                <div class="section-heading reveal"><span class="eyebrow">De mí, para ti</span>
+                    <h2>Hay algo que quiero<br>decirte sin afán</h2>
+                    <p>Esta carta no necesita sello ni radicado. Solo que la abras cuando tengas un momentico para
+                        nosotros.</p>
+                </div>
+                <div class="letter-wrap reveal"><button class="envelope-button" id="envelope-button"
+                        aria-label="Abrir la carta para Leidy" aria-expanded="false"><span class="envelope-letter">Para
+                            mi Leidy, con amor</span><span class="envelope-body"></span><span
+                            class="envelope-flap"></span><span class="envelope-seal"
+                            aria-hidden="true">♥</span></button>
+                    <p class="open-hint" id="open-hint">Toca el sobre para abrirlo</p>
+                </div>
+                <article class="letter-content" id="letter-content" aria-live="polite">
+                    <h3>Mi Leidy querida,</h3>
+                    <p>Quería dejarte estas palabras en un lugar al que pudieras volver cuando quisieras recordar cuánto
+                        te amo.</p>
+                    <p>Admiro la mujer que eres: tu manera de ponerle ganas a lo que te propones, la dedicación con la
+                        que avanzas en tus estudios de Gestión Documental y esa fuerza tranquila con la que sigues
+                        construyendo tus sueños. Me siento muy orgulloso de ti, no solo por lo que logras, sino por todo
+                        el corazón que pones en el camino.</p>
+                    <p>Gracias por tus risas, por tu compañía y por hacer que hasta los días sencillos tengan algo
+                        especial. Me encantan tus detalles, tu amor por los perritos, tu pasión escarlata y todas esas
+                        pequeñas cosas que te hacen ser tú. No tienes que ser perfecta para ser mi persona favorita: me
+                        encanta la Leidy real, con sus sueños, sus días buenos y los no tan buenos también.</p>
+                    <p>Ojalá nunca dudes de que aquí tienes a alguien que te apoya, te celebra y cree en ti. Quiero
+                        seguir sumando recuerdos contigo, acompañarte en lo que venga y encontrar nuevas razones para
+                        enamorarme de ti en cada etapa.</p>
+                    <p>Esta página es apenas un detalle; lo que siento por ti no cabe en una pantalla. Te elijo con
+                        calma, con alegría y con todo lo que soy. Hoy, y cada día que me dejes compartir contigo.</p>
+                    <p class="letter-sign">Te amo muchísimo,<br>tu persona favorita ♥</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="siempre">
+            <div class="section-inner">
+                <div class="time-card reveal">
+                    <div><span class="eyebrow">Cada día cuenta</span>
+                        <h3>Nuestro tiempo juntos</h3>
+                        <p>Y esto es solo el comienzo de todos los recuerdos que todavía nos esperan.</p>
+                    </div>
+                    <div class="counter" id="counter" aria-label="Tiempo juntos"></div>
+                </div>
+                <div class="vouchers reveal">
+                    <h3>Vales por momentos juntitos</h3>
+                    <div class="voucher-grid">
+                        <article class="voucher"><span class="voucher-icon">✦</span>
+                            <h4>Una cita para dos</h4>
+                            <p>El plan lo elegimos juntitos.</p><button type="button">Canjear este vale ♡</button>
+                        </article>
+                        <article class="voucher"><span class="voucher-icon">♡</span>
+                            <h4>Tu comida favorita</h4>
+                            <p>Con todo el cariño y sin lavar platos.</p><button type="button">Canjear este vale
+                                ♡</button>
+                        </article>
+                        <article class="voucher"><span class="voucher-icon">☼</span>
+                            <h4>Un día de consentirte</h4>
+                            <p>Abrazos, mimos y cero afanes.</p><button type="button">Canjear este vale ♡</button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section final-section" id="final">
+            <div class="section-inner reveal"><span class="eyebrow">Una pregunta con todo mi corazón</span>
+                <h2>¿Me sigues eligiendo, hoy y siempre?</h2>
+                <p>Yo ya sé cuál es mi respuesta. Pero quería preguntártelo de la forma más bonita que se me ocurrió.
+                </p><button class="button" id="choose-button" type="button">Sí, te elijo <span
+                        aria-hidden="true">♥</span></button>
+                <p class="final-message" id="final-message" aria-live="polite"></p>
+            </div>
+        </section>
+        <footer>Hecho para Leidy, con mucho <span>♥</span> y un poquito de magia.</footer>
+    </main>
+    <div class="modal" id="file-modal" role="dialog" aria-modal="true" aria-labelledby="file-modal-title">
+        <div class="modal-card"><button class="modal-close" data-close="file-modal" aria-label="Cerrar">×</button><span
+                class="eyebrow" id="file-modal-kicker">Folio</span>
+            <h3 id="file-modal-title"></h3>
+            <p id="file-modal-copy"></p>
+        </div>
+    </div>
+    <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+        <div class="lightbox-card"><button class="modal-close" data-close="lightbox" aria-label="Cerrar">×</button>
+            <div id="lightbox-content"></div>
+        </div>
+    </div>
+    <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+    <script>
+        // PERSONALIZA AQUÍ: contraseña, fecha de inicio y textos/fotos de cada recuerdo.
+        const CONFIG = {
+            password: 'leidy', // Cambia esta palabra por su clave secreta (no distingue mayúsculas).
+            startDate: '', // Formato: AAAA-MM-DDTHH:MM:SS. Escribe aquí la fecha real en que comenzaron.
+            memories: [
+                { file: 'cumplelee.jpeg', caption: 'Mi favorita: contigo hasta una foto espontánea se vuelve un tesoro.', date: 'Un recuerdo que elijo siempre', alt: 'La foto favorita de su pareja, juntos celebrando' },
+                { file: 'dormilona.jpeg', caption: 'Mi Dormilona: ese ratito en que el mundo se quedó quieto.', date: 'Nuestro instante más tierno', alt: 'Leidy dormida tranquilamente junto a su pareja' },
+                { file: 'matrimonio.jpeg', caption: 'El sueño más grande que guardo para nosotros.', date: 'Un deseo de todo corazón', alt: 'Leidy y su pareja en una celebración de matrimonio' },
+                { file: 'ellahermosa.jpeg', caption: 'Qué bonita es la vida cuando apareces tú.', date: 'Mi niña hermosa', alt: 'Leidy en un retrato que su pareja atesora' },
+                { file: 'juntitos1.jpeg', caption: 'Nosotros, siendo nosotros. Y yo, feliz de estar contigo.', date: 'Una de nuestras ocurrencias', alt: 'La pareja comparte un momento juguetón' },
+                { file: 'juntos2.jpeg', caption: 'Tu favorita; y ahora también un pedacito de mi corazón.', date: 'La foto favorita de Leidy', alt: 'La foto favorita de Leidy junto a su pareja' },
+                { file: 'juntos3.jpeg', caption: 'Siempre encuentro una razón para acercarme a ti.', date: 'Un recuerdo juntitos', alt: 'La pareja sonríe muy cerca en una selfie' }
+            ],
+            files: [
+                { title: 'La luz que llevas contigo', copy: 'Amo tu forma de ser: tu calidez, tu manera de hacer sentir bien a quienes quieres y esa mezcla tan tuya de ternura y carácter. No hace falta que hagas nada extraordinario para iluminar un día; muchas veces basta con que estés ahí, siendo tú.' },
+                { title: 'La mujer que admiro', copy: 'Me llena de orgullo verte esforzarte por tus estudios de Gestión Documental en el SENA y por tus metas. Sé que cada paso requiere dedicación, y admiro muchísimo la constancia con la que vas construyendo tu futuro. Estoy aquí para celebrar tus logros y acompañarte también en los días difíciles.' },
+                { title: 'Un nosotros que atesoro', copy: 'Atesoro cada conversación, cada risa compartida y esos momentos cotidianos que quizá parecen pequeños, pero para mí significan muchísimo. Gracias por dejarme estar cerca de tu vida. Mi deseo es seguir llenando el archivo de recuerdos bonitos contigo, uno por uno.' }
+            ]
+        };
+        const gate = document.getElementById('gate');
+        const experience = document.getElementById('experience');
+        document.getElementById('secret-input').focus();
+        document.getElementById('gate-form').addEventListener('submit', event => {
+            event.preventDefault();
+            const answer = document.getElementById('secret-input').value.trim().toLocaleLowerCase('es');
+            if (answer === CONFIG.password.toLocaleLowerCase('es')) {
+                experience.hidden = false; document.body.classList.remove('locked'); gate.classList.add('is-open');
+                setTimeout(() => gate.remove(), 850); startHearts(22); initReveals(); renderGallery(); updateCounter(); setInterval(updateCounter, 60000);
+            } else {
+                document.getElementById('gate-error').textContent = 'Esa no era, mi amor. Inténtalo otra vez ♥';
+                document.getElementById('secret-input').value = ''; document.getElementById('secret-input').focus();
+            }
+        });
+        function initReveals() {
+            const observer = new IntersectionObserver((entries, obs) => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } }), { threshold: .12 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            CONFIG.memories.forEach((memory, index) => {
+                const item = document.createElement('button'); item.type = 'button'; item.className = 'gallery-item';
+                item.setAttribute('aria-label', `Abrir foto ${index + 1}: ${memory.caption}`);
+                item.innerHTML = `<div class="gallery-fallback"><div><span aria-hidden="true">♡</span><small>Agrega aquí<br>${memory.file}</small></div></div><img src="fotos/${memory.file}" alt="${memory.alt}" loading="lazy"><span class="gallery-caption">${memory.caption}</span>`;
+                const img = item.querySelector('img'); img.addEventListener('error', () => img.remove(), { once: true });
+                item.addEventListener('click', () => openLightbox(memory)); grid.appendChild(item);
+            });
+        }
+        function openLightbox(memory) {
+            const holder = document.getElementById('lightbox-content');
+            holder.innerHTML = `<div class="lightbox-placeholder"><div><span style="font-size:2rem">♡</span><br>Agrega tu foto: fotos/${memory.file}</div></div><p class="lightbox-caption">${memory.caption} <span style="color:#887970">· ${memory.date}</span></p>`;
+            const img = new Image(); img.src = `fotos/${memory.file}`; img.alt = memory.alt;
+            img.onload = () => { holder.replaceChildren(img); const caption = document.createElement('p'); caption.className = 'lightbox-caption'; caption.textContent = `${memory.caption} · ${memory.date}`; holder.appendChild(caption); };
+            showModal('lightbox');
+        }
+        function showModal(id) { document.getElementById(id).classList.add('is-visible'); document.body.style.overflow = 'hidden'; }
+        function closeModal(modal) { modal.classList.remove('is-visible'); if (!document.querySelector('.modal.is-visible')) document.body.style.overflow = ''; }
+        document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeModal(document.getElementById(button.dataset.close))));
+        document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', event => { if (event.target === modal) closeModal(modal); }));
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') document.querySelectorAll('.modal.is-visible').forEach(closeModal); });
+        document.querySelectorAll('.file-card').forEach(card => card.addEventListener('click', () => {
+            const index = Number(card.dataset.file), file = CONFIG.files[index];
+            document.getElementById('file-modal-kicker').textContent = `Folio 0${index + 1} · Expediente AMOR-ETERNO`;
+            document.getElementById('file-modal-title').textContent = file.title; document.getElementById('file-modal-copy').textContent = file.copy; showModal('file-modal');
+        }));
+        document.getElementById('envelope-button').addEventListener('click', event => {
+            const button = event.currentTarget, opened = button.classList.toggle('is-open');
+            button.setAttribute('aria-expanded', String(opened)); document.getElementById('letter-content').classList.toggle('is-visible', opened);
+            document.getElementById('open-hint').textContent = opened ? 'La carta es tuya. Léela con calma ♥' : 'Toca el sobre para abrirlo';
+        });
+        function updateCounter() {
+            const start = new Date(CONFIG.startDate), now = new Date();
+            if (Number.isNaN(start.getTime()) || start > now) {
+                document.getElementById('counter').innerHTML = '<p style="grid-column:1/-1;color:#766b65;font-size:.85rem">Agrega la fecha en que comenzó su historia en la configuración para ver su contador.</p>'; return;
+            }
+            let years = now.getFullYear() - start.getFullYear(), months = now.getMonth() - start.getMonth(), days = now.getDate() - start.getDate();
+            if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+            if (months < 0) { years--; months += 12; }
+            const values = [[years, 'años'], [months, 'meses'], [days, 'días'], [now.getHours(), 'horas']];
+            document.getElementById('counter').innerHTML = values.map(([value, label]) => `<div class="time-unit"><strong>${String(value).padStart(2, '0')}</strong><span>${label}</span></div>`).join('');
+        }
+        document.querySelectorAll('.voucher button').forEach(button => button.addEventListener('click', () => {
+            const voucher = button.closest('.voucher'), used = voucher.classList.toggle('is-used'); button.textContent = used ? 'Vale canjeado · ¡te consiento! ♥' : 'Canjear este vale ♡';
+        }));
+        function startHearts(amount) {
+            const layer = document.getElementById('hearts-layer');
+            for (let i = 0; i < amount; i++) {
+                const heart = document.createElement('span'); heart.className = 'floating-heart'; heart.textContent = Math.random() > .5 ? '♥' : '♡';
+                heart.style.left = `${Math.random() * 100}%`; heart.style.setProperty('--duration', `${2.6 + Math.random() * 2.2}s`);
+                heart.style.setProperty('--drift', `${Math.round(Math.random() * 150 - 75)}px`); heart.style.fontSize = `${13 + Math.random() * 17}px`;
+                heart.style.animationDelay = `${Math.random() * .9}s`; layer.appendChild(heart); heart.addEventListener('animationend', () => heart.remove(), { once: true });
+            }
+        }
+        document.getElementById('choose-button').addEventListener('click', () => {
+            document.getElementById('final-message').textContent = 'Entonces queda archivado: seguimos eligiéndonos, una y otra vez. Te amo, Leidy. ♥'; startHearts(55);
+        });
+    </script>
+</body>
+
+</html>
